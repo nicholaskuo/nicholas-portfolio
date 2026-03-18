@@ -1,27 +1,27 @@
 import { Card } from './ui/card';
-import { Code2, Lightbulb, Users, Rocket } from 'lucide-react';
+import { Zap, Globe, Sparkles, Layers } from 'lucide-react';
 
 export function About() {
   const values = [
     {
-      icon: Code2,
-      title: 'Clean Code',
-      description: 'Writing maintainable and efficient code that stands the test of time.',
+      icon: Zap,
+      title: 'Systems at Scale',
+      description: 'Engineered a Rust-powered graph traversal that detects 15M+ sensitive data flows across Meta\'s infrastructure — in under 90 minutes.',
     },
     {
-      icon: Lightbulb,
-      title: 'Innovation',
-      description: 'Constantly exploring new technologies and creative solutions.',
+      icon: Globe,
+      title: 'Tech for Good',
+      description: 'From scaling electric mobility in Nairobi, Kenya for United Nations to using Computer Vision to tag endangered sea lions in the Galápagos — I build technology as a force for global change.',
     },
     {
-      icon: Users,
-      title: 'Collaboration',
-      description: 'Working effectively in teams to achieve common goals.',
+      icon: Sparkles,
+      title: 'GenAI Infrastructure',
+      description: 'Building the data governance backbone behind Meta\'s LLMs — ensuring the world\'s most powerful AI trains on the right data, at scale.',
     },
     {
-      icon: Rocket,
-      title: 'Impact',
-      description: 'Building products that make a real difference.',
+      icon: Layers,
+      title: 'Full-Stack Depth',
+      description: 'SwiftUI iOS apps to distributed Rust backends to Apache Spark ML pipelines — comfortable at every layer of the stack.',
     },
   ];
 
@@ -32,9 +32,13 @@ export function About() {
           <h2 className="text-4xl md:text-5xl mb-4 text-white drop-shadow-lg">About Me</h2>
           <div className="w-24 h-1 bg-gradient-to-r from-white/80 via-yellow-300 to-orange-400 mx-auto mb-6"></div>
           <p className="text-lg text-white/90 max-w-3xl mx-auto drop-shadow">
-            I'm a passionate software engineer dedicated to crafting elegant solutions to complex problems. 
-            With a strong foundation in modern web technologies and a commitment to continuous learning, 
-            I strive to create impactful software that enhances user experiences.
+            Software Engineer at Meta working on AI Data Infrastructure. 
+          </p>
+          <p className="text-lg text-white/90 max-w-3xl mx-auto drop-shadow mt-2">
+            Master's and Bachelor's graduate from the University of Pennsylvania.
+          </p>
+          <p className="text-lg text-white/90 max-w-3xl mx-auto drop-shadow mt-2">
+            Love building distributed systems, agentic AI, and tech that drives real-world impact.
           </p>
         </div>
 
@@ -60,21 +64,19 @@ export function About() {
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
               <h3 className="text-2xl mb-4 text-[#1e3a5f]">Professional Background</h3>
-              <p className="text-muted-foreground mb-4">
-                With experience spanning various technologies and domains, I've developed a versatile skill set 
-                that allows me to tackle challenges from multiple angles. My approach combines technical expertise 
-                with a user-centric mindset.
+              <p className="text-muted-foreground mb-2">
+                <span className="font-semibold text-[#1e3a5f]">University of Pennsylvania</span> — M.S. & B.S. in Computer and Information Science (GPA: 3.98, Summa Cum Laude)
               </p>
-              <p className="text-muted-foreground">
-                I'm always excited to take on new challenges and collaborate on innovative projects that push 
-                the boundaries of what's possible with technology.
+              <p className="text-muted-foreground mb-4">
+                Currently at Meta on the AI Data Infrastructure team, building distributed-system data governance tools
+                that track data entering Meta's GenAI and ML models.
               </p>
             </div>
             <div className="relative h-64 md:h-80 rounded-xl overflow-hidden shadow-xl">
-              <img 
-                src="https://images.unsplash.com/photo-1730130054404-c2bd8e7038c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBzb2Z0d2FyZSUyMGVuZ2luZWVyJTIwd29ya3NwYWNlfGVufDF8fHx8MTc3Mzc4MjQ1OXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-                alt="Workspace"
-                className="w-full h-full object-cover"
+              <img
+                src="/src/NickPhoto.jpeg"
+                alt="Nicholas Kuo"
+                className="w-full h-full object-cover" style={{ objectPosition: '50% 80%' }}
               />
             </div>
           </div>

@@ -1,5 +1,13 @@
-import { Linkedin, Mail, Github } from 'lucide-react';
+import { Linkedin, Github } from 'lucide-react';
 import { Button } from './ui/button';
+
+function SubstackIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
+    </svg>
+  );
+}
 
 export function Hero() {
   return (
@@ -12,7 +20,7 @@ export function Hero() {
               Nicholas Kuo
             </h1>
             <p className="text-xl md:text-2xl text-blue-50 mb-8">
-              Software Engineer | Problem Solver | Technology Enthusiast
+              Software Engineer @ Meta | UPenn Alum 
             </p>
           </div>
 
@@ -25,32 +33,27 @@ export function Hero() {
               <Linkedin className="mr-2 h-5 w-5" />
               LinkedIn
             </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
+            <Button
+              size="lg"
+              variant="outline"
               className="bg-white/10 hover:bg-white/20 border-white/30 text-white shadow-lg backdrop-blur-sm"
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              <Mail className="mr-2 h-5 w-5" />
-              Contact
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="bg-white/10 hover:bg-white/20 border-white/30 text-white shadow-lg backdrop-blur-sm"
+              onClick={() => window.open('https://github.com/nicholaskuo', '_blank')}
             >
               <Github className="mr-2 h-5 w-5" />
               GitHub
             </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="bg-white/10 hover:bg-white/20 border-white/30 text-white shadow-lg backdrop-blur-sm"
+              onClick={() => window.open('https://substack.com/@nickkuo', '_blank')}
+            >
+              <SubstackIcon className="mr-2 h-5 w-5" />
+              Substack
+            </Button>
           </div>
         </div>
 
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <div className="w-6 h-10 border-2 border-white/50 rounded-full flex items-start justify-center p-2">
-            <div className="w-1.5 h-3 bg-white/50 rounded-full"></div>
-          </div>
-        </div>
       </div>
     </section>
   );

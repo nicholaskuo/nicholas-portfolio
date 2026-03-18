@@ -29,13 +29,13 @@ export function Contact() {
     {
       icon: Mail,
       label: 'Email',
-      value: 'Get in touch',
-      link: 'mailto:contact@example.com',
+      value: 'nicholaskuo78@gmail.com',
+      link: 'mailto:nicholaskuo78@gmail.com',
     },
     {
       icon: MapPin,
       label: 'Location',
-      value: 'Available for Remote Work',
+      value: 'New York City, NY',
       link: null,
     },
   ];

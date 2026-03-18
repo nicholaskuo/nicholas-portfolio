@@ -1,18 +1,25 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo, useRef } from 'react';
 
 export function AnimatedSky() {
   const [scrollProgress, setScrollProgress] = useState(0);
+  const rafRef = useRef<number>();
 
   useEffect(() => {
     const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = window.scrollY / totalHeight;
-      setScrollProgress(Math.min(progress, 1));
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = requestAnimationFrame(() => {
+        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = window.scrollY / totalHeight;
+        setScrollProgress(Math.min(progress, 1));
+      });
     };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Initial call
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
   }, []);
 
   // Calculate sun position (starts low, rises to top)
@@ -105,40 +112,101 @@ export function AnimatedSky() {
     }
   };
 
+  // Generate stable star field using seeded pseudo-random numbers
+  const stars = useMemo(() => {
+    const rand = (seed: number) => {
+      const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+      return x - Math.floor(x);
+    };
+
+    return Array.from({ length: 220 }, (_, i) => {
+      const r = (offset: number) => rand(i * 17 + offset);
+
+      // Size distribution: power-law weighted toward tiny stars
+      const sizeRoll = r(0);
+      let size: number, glowPx: number, animType: string;
+      if (sizeRoll < 0.52) {
+        // Faint background stars — no real twinkle
+        size = 0.6 + r(1) * 0.5;
+        glowPx = 0;
+        animType = 'twinkle-faint';
+      } else if (sizeRoll < 0.80) {
+        // Average stars — gentle twinkle
+        size = 1.0 + r(1) * 0.7;
+        glowPx = 1.5;
+        animType = 'twinkle-soft';
+      } else if (sizeRoll < 0.94) {
+        // Brighter stars — moderate twinkle with slight scintillation
+        size = 1.8 + r(1) * 0.8;
+        glowPx = 3;
+        animType = 'twinkle-medium';
+      } else {
+        // Prominent stars — slow deep twinkle with noticeable glow
+        size = 2.8 + r(1) * 1.4;
+        glowPx = 6;
+        animType = 'twinkle-bright';
+      }
+
+      // Stellar color temperature variation
+      const colorRoll = r(2);
+      let color: string, glowColor: string;
+      if (colorRoll < 0.50) {
+        color = '#ffffff';       glowColor = '255,255,255';  // white
+      } else if (colorRoll < 0.68) {
+        color = '#c8dcff';       glowColor = '180,210,255';  // blue-white (type A/B)
+      } else if (colorRoll < 0.82) {
+        color = '#fff8e8';       glowColor = '255,245,210';  // warm white (type F/G)
+      } else if (colorRoll < 0.92) {
+        color = '#ffddb0';       glowColor = '255,200,140';  // orange (type K)
+      } else {
+        color = '#e8eaff';       glowColor = '200,210,255';  // pale blue-violet
+      }
+
+      // Natural-looking scatter: separate seeds for x and y
+      const x = r(6) * 100;
+      const y = r(7) * 72;
+
+      // Duration varies widely so stars don't sync up
+      const duration = 1.8 + r(4) * 6.0;
+      const delay    = r(5) * 12.0;
+
+      return { x, y, size, color, glowColor, glowPx, animType, duration, delay };
+    });
+  }, []);
+
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden">
       {/* Sky gradient background with smooth transitions */}
-      <div 
+      <div
         className="absolute inset-0 transition-all duration-500 ease-out"
         style={{
           background: `linear-gradient(to bottom, ${skyColors.top}, ${skyColors.middle}, ${skyColors.bottom})`,
         }}
       />
 
-      {/* Stars (fade out as sun rises) - completely static, no movement */}
-      <div 
-        className="absolute inset-0 transition-opacity duration-1000"
-        style={{ opacity: Math.max(0, 1 - scrollProgress * 2.5) }}
+      {/* Stars — fade out as sun rises */}
+      <div
+        className="absolute inset-0"
+        style={{ opacity: Math.max(0, 1 - scrollProgress * 2.5), transition: 'opacity 1s' }}
       >
-        {[...Array(80)].map((_, i) => {
-          // Generate random position once using the index as seed
-          const xPos = (i * 37.5) % 100;
-          const yPos = (i * 23.7) % 60;
-          
-          return (
-            <div
-              key={i}
-              className="absolute w-0.5 h-0.5 md:w-1 md:h-1 bg-white rounded-full"
-              style={{
-                left: `${xPos}%`,
-                top: `${yPos}%`,
-                animation: `twinkle ${3 + (i % 4)}s ease-in-out infinite`,
-                animationDelay: `${(i % 5)}s`,
-                boxShadow: '0 0 2px rgba(255, 255, 255, 0.8)',
-              }}
-            />
-          );
-        })}
+        {stars.map((star, i) => (
+          <div
+            key={i}
+            className="absolute rounded-full"
+            style={{
+              left: `${star.x}%`,
+              top: `${star.y}%`,
+              width: `${star.size}px`,
+              height: `${star.size}px`,
+              backgroundColor: star.color,
+              boxShadow: star.glowPx > 0
+                ? `0 0 ${star.glowPx}px rgba(${star.glowColor},0.9), 0 0 ${star.glowPx * 2.5}px rgba(${star.glowColor},0.35)`
+                : 'none',
+              animation: `${star.animType} ${star.duration}s ease-in-out infinite`,
+              animationDelay: `${star.delay}s`,
+            }}
+          />
+        ))}
       </div>
 
       {/* Clouds */}
@@ -167,7 +235,7 @@ export function AnimatedSky() {
 
       {/* The Sun - More Realistic */}
       <div
-        className="absolute left-1/2 transform -translate-x-1/2 transition-all duration-500 ease-out"
+        className="absolute left-1/2 transform -translate-x-1/2"
         style={{ bottom: `${sunBottom}%` }}
       >
         {/* Outer glow - largest radius */}
@@ -253,7 +321,7 @@ export function AnimatedSky() {
 
       {/* Light beams from sun */}
       <div
-        className="absolute left-1/2 transform -translate-x-1/2 pointer-events-none transition-all duration-500"
+        className="absolute left-1/2 transform -translate-x-1/2 pointer-events-none"
         style={{ 
           bottom: `${sunBottom}%`,
           opacity: 0.3 + scrollProgress * 0.4,
@@ -294,11 +362,36 @@ export function AnimatedSky() {
         }}
       />
 
-      {/* CSS for star twinkle animation */}
+      {/* CSS for star twinkle animations */}
       <style>{`
-        @keyframes twinkle {
-          0%, 100% { opacity: 0.3; transform: scale(1); }
-          50% { opacity: 1; transform: scale(1.2); }
+        /* Faint background stars — barely perceptible flicker */
+        @keyframes twinkle-faint {
+          0%, 100% { opacity: 0.25; }
+          50%       { opacity: 0.55; }
+        }
+
+        /* Average stars — gentle, smooth pulse */
+        @keyframes twinkle-soft {
+          0%, 100% { opacity: 0.55; transform: scale(1);    }
+          45%       { opacity: 0.20; transform: scale(0.95); }
+          70%       { opacity: 0.90; transform: scale(1.08); }
+        }
+
+        /* Brighter stars — visible scintillation */
+        @keyframes twinkle-medium {
+          0%,  100% { opacity: 0.75; transform: scale(1);    }
+          20%        { opacity: 1.00; transform: scale(1.12); }
+          50%        { opacity: 0.30; transform: scale(0.88); }
+          80%        { opacity: 0.95; transform: scale(1.05); }
+        }
+
+        /* Prominent stars — deep, slow shimmer with brief brightening */
+        @keyframes twinkle-bright {
+          0%,  100% { opacity: 0.85; transform: scale(1);    filter: blur(0px);    }
+          15%        { opacity: 1.00; transform: scale(1.18); filter: blur(0.3px);  }
+          40%        { opacity: 0.35; transform: scale(0.82); filter: blur(0.5px);  }
+          65%        { opacity: 0.90; transform: scale(1.10); filter: blur(0px);    }
+          85%        { opacity: 0.60; transform: scale(0.92); filter: blur(0.2px);  }
         }
       `}</style>
     </div>

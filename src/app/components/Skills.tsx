@@ -4,24 +4,24 @@ import { Badge } from './ui/badge';
 export function Skills() {
   const skillCategories = [
     {
-      category: 'Frontend Development',
+      category: 'Programming Languages',
       color: 'from-blue-500 to-cyan-500',
-      skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'HTML/CSS', 'JavaScript'],
+      skills: ['Python', 'Rust', 'Java', 'Scala', 'JavaScript', 'TypeScript', 'SQL', 'C', 'C++', 'GraphQL', 'SwiftUI'],
     },
     {
-      category: 'Backend Development',
+      category: 'Full-Stack & Mobile',
       color: 'from-orange-500 to-yellow-500',
-      skills: ['Node.js', 'Python', 'REST APIs', 'GraphQL', 'PostgreSQL', 'MongoDB'],
+      skills: ['React', 'Node.js', 'Express', 'HTML/CSS', 'MongoDB', 'PostgreSQL', 'SwiftUI (iOS)', 'REST APIs'],
     },
     {
-      category: 'Tools & Technologies',
+      category: 'Infrastructure & Systems',
       color: 'from-pink-500 to-purple-500',
-      skills: ['Git', 'Docker', 'AWS', 'CI/CD', 'Agile', 'Testing'],
+      skills: ['Docker', 'Kubernetes', 'Kafka', 'Redis', 'AWS', 'Apache Spark', 'MapReduce', 'HDFS', 'Git'],
     },
     {
-      category: 'Soft Skills',
+      category: 'Specialties',
       color: 'from-indigo-500 to-blue-500',
-      skills: ['Problem Solving', 'Communication', 'Team Leadership', 'Critical Thinking', 'Adaptability', 'Time Management'],
+      skills: ['Distributed Systems', 'Agentic AI', 'Big Data Processing', 'Event-Driven Architecture', 'Computer Vision', 'iOS Development', 'Data Analytics', 'UX Design (Figma)', 'Product Management'],
     },
   ];
 
@@ -32,7 +32,7 @@ export function Skills() {
           <h2 className="text-4xl md:text-5xl mb-4 text-white drop-shadow-lg">Skills & Expertise</h2>
           <div className="w-24 h-1 bg-gradient-to-r from-white/80 via-yellow-300 to-orange-400 mx-auto mb-6"></div>
           <p className="text-lg text-white/90 max-w-2xl mx-auto drop-shadow">
-            A comprehensive toolkit built through continuous learning and hands-on experience
+            A non-comprehensive list of a few skills I've picked up
           </p>
         </div>
 
