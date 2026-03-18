@@ -1,5 +1,6 @@
 import { Card } from './ui/card';
 import { Zap, Globe, Sparkles, Layers } from 'lucide-react';
+import NickPhoto from '../../NickPhoto.jpeg';
 
 export function About() {
   const values = [
@@ -74,7 +75,7 @@ export function About() {
             </div>
             <div className="relative h-64 md:h-80 rounded-xl overflow-hidden shadow-xl">
               <img
-                src="/src/NickPhoto.jpeg"
+                src={NickPhoto}
                 alt="Nicholas Kuo"
                 className="w-full h-full object-cover" style={{ objectPosition: '50% 80%' }}
               />
